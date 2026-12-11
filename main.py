@@ -32,6 +32,11 @@ def validate(text):
         return f"recipe is {len(text)} chars, over the {GATE_MAX} gate"
     if "\n" in text or "\r" in text:
         return "recipe must be one line, no line breaks"
+    # The brief is exactly three ingredients, named before the colon:
+    # "a, b, c: trick" — two commas in the ingredient list, no more.
+    ingredients = text.split(":", 1)[0]
+    if ingredients.count(",") != 2:
+        return "recipe must name exactly three ingredients before the colon"
     text.encode("utf-8")  # raises if not encodable
     return None
 
